@@ -302,6 +302,11 @@ h3{margin:0;font-family:var(--disp);font-weight:700;letter-spacing:-.02em}
   .section{padding:72px 0}
   .token-art{min-height:360px}
 }
+@media (max-width:720px){
+  .hero-in{grid-template-columns:minmax(0,1fr)}
+  .hero-copy{min-width:0}
+  .ht-max{font-size:min(clamp(84px,12vw,168px),calc((100vw - 42px) / 4.55));white-space:nowrap}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .marquee-track,.orbit,.hero-dog.boop{animation:none}
