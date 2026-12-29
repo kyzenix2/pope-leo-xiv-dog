@@ -44,14 +44,35 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
   };
 
-  // copy CA status
+  // copy CA
   const copyBtn = document.getElementById("copyBtn");
   copyBtn.addEventListener("click", async () => {
     const txt = copyBtn.querySelector(".ca-copy-txt");
-    try { await navigator.clipboard.writeText("TBA"); } catch (e) {}
-    copyBtn.classList.add("done");
-    txt.textContent = "TBA";
-    showToast("Contract address is TBA. It will be posted here once announced.");
+    const ca = "0x11F7C80d7Bd9BBded0271BAad7DE1E185731D97C";
+    try {
+      try {
+        await navigator.clipboard.writeText(ca);
+      } catch (e) {
+        const area = document.createElement("textarea");
+        area.value = ca;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand("copy");
+        area.remove();
+        copyBtn.focus();
+        if (!ok) throw new Error("Copy failed");
+      }
+      copyBtn.classList.add("done");
+      txt.textContent = "Copied";
+      showToast("Contract address copied.");
+    } catch (e) {
+      copyBtn.classList.remove("done");
+      txt.textContent = "Copy";
+      showToast("Could not copy. Select the contract address to copy it.");
+    }
     setTimeout(() => { copyBtn.classList.remove("done"); txt.textContent = "Copy"; }, 1800);
   });
 
