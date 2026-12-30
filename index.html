@@ -68,11 +68,20 @@
   </div>
 </header>
 
+<div class="ambient" aria-hidden="true">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+  <span class="orb orb-c"></span>
+  <span class="grain"></span>
+</div>
+
+
+
 <main>
   <section class="hero" id="hero">
     <div class="hero-in">
       <div class="hero-copy">
-        <p class="kicker reveal"><span class="kicker-tag"><svg class="ic"><use href="#i-news"/></svg>Holy dog</span><span>Ethereum ERC-20</span></p>
+        <p class="kicker reveal"><span class="kicker-tag"><svg class="ic"><use href="#i-news"/></svg>Holy dog</span><span class="kicker-chain"><svg class="ic"><use href="#i-eth"/></svg>Ethereum ERC-20</span></p>
         <h1 class="hero-title reveal">
           <span class="ht-small">Pope Leo XIV Dog</span>
           <span class="ht-max" aria-label="$MAX">$MAX</span>
@@ -97,18 +106,29 @@
       </div>
 
       <div class="hero-art reveal" id="heroArt">
-        <div class="arch" aria-hidden="true"></div>
-        <div class="arch arch-line" aria-hidden="true"></div>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="ring ring-a" aria-hidden="true"></div>
+        <div class="ring ring-b" aria-hidden="true"></div>
         <span class="giant-max" aria-hidden="true">MAX</span>
-        <div class="orbit" aria-hidden="true"><span></span><span></span><span></span></div>
-        <img class="hero-dog" id="heroDog" src="assets/img/max-brick.webp" width="891" height="837" alt="Max, the cream Chow Chow puppy, standing with his tongue out">
+        <figure class="frame frame-back" data-depth="0.35" aria-hidden="true">
+          <img src="assets/img/photo-garden.webp" width="1600" height="900" alt="">
+        </figure>
+        <figure class="frame frame-main" data-depth="0.6">
+          <img src="assets/img/max-portrait.webp" width="580" height="860" alt="Max, the cream Chow Chow puppy, standing by the Vatican brick walls with his tongue out">
+          <figcaption><svg class="ic"><use href="#i-camera"/></svg>Max &middot; 6 months old</figcaption>
+        </figure>
+        <figure class="frame frame-front" data-depth="1">
+          <img src="assets/img/max-grass-close.webp" width="1000" height="1000" alt="Max walking on the grass with his tongue out">
+        </figure>
+        <img class="hero-dog" id="heroDog" src="assets/img/max-brick.webp" width="891" height="837" alt="Max, the cream Chow Chow puppy, standing with his tongue out" data-depth="1.3">
         <div class="treat-layer" id="treatLayer" aria-hidden="true"></div>
-        <div class="tag tag-a"><svg class="ic"><use href="#i-paw"/></svg><span>Chow Chow<small>6 months old</small></span></div>
-        <div class="tag tag-b"><svg class="ic"><use href="#i-gift"/></svg><span>Anonymous gift<small>For Pope Leo XIV</small></span></div>
-        <div class="tag tag-c"><svg class="ic"><use href="#i-lion"/></svg><span>Lion-like mane<small>Named for Leo</small></span></div>
+        <div class="tag tag-a" data-depth="-0.8"><svg class="ic"><use href="#i-paw"/></svg><span>Chow Chow<small>6 months old</small></span></div>
+        <div class="tag tag-b" data-depth="-1.1"><svg class="ic"><use href="#i-gift"/></svg><span>Anonymous gift<small>For Pope Leo XIV</small></span></div>
+        <div class="tag tag-c" data-depth="-0.6"><svg class="ic"><use href="#i-lion"/></svg><span>Lion-like mane<small>Named for Leo</small></span></div>
         <div class="speech" id="speech" aria-live="polite">Woof!</div>
       </div>
     </div>
+
     <div class="hero-stats reveal">
       <div><b>Max</b><span>Ticker</span></div>
       <div><b>Chow Chow</b><span>Breed</span></div>
@@ -118,35 +138,69 @@
     </div>
   </section>
 
+  <div class="reel" aria-label="Photos of Max">
+    <div class="reel-track">
+      <div class="reel-group">
+        <figure class="reel-item"><img src="assets/img/photo-brick.webp" alt="Max standing by the Vatican brick walls" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/max-face.webp" alt="Close portrait of Max, the cream Chow Chow puppy" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/photo-grass.webp" alt="Max walking on the grass with his tongue out" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/max-garden-pup.webp" alt="Max trotting across the garden lawn" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/max-portrait.webp" alt="Max the Chow Chow puppy in front of the brick walls" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/photo-garden.webp" alt="Max on the garden lawn in the Vatican" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/max-grass-close.webp" alt="Max, fluffy and cream, on the grass" loading="lazy"></figure>
+      </div>
+      <div class="reel-group" aria-hidden="true">
+        <figure class="reel-item"><img src="assets/img/photo-brick.webp" alt="" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/max-face.webp" alt="" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/photo-grass.webp" alt="" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/max-garden-pup.webp" alt="" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/max-portrait.webp" alt="" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/photo-garden.webp" alt="" loading="lazy"></figure>
+        <figure class="reel-item"><img src="assets/img/max-grass-close.webp" alt="" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>HOLY DOG</span><svg class="ic"><use href="#i-paw"/></svg><span>$MAX</span><svg class="ic"><use href="#i-paw"/></svg><span>POPE LEO XIV DOG</span><svg class="ic"><use href="#i-paw"/></svg><span>CHOW CHOW PUPPY</span><svg class="ic"><use href="#i-paw"/></svg><span>PONTIFEX MAXIMUS</span><svg class="ic"><use href="#i-paw"/></svg><span>ETHEREUM</span><svg class="ic"><use href="#i-paw"/></svg><span>CA: <span class="marquee-ca">0x11F7C80d7Bd9BBded0271BAad7DE1E185731D97C</span></span><svg class="ic"><use href="#i-paw"/></svg>
-      <span>HOLY DOG</span><svg class="ic"><use href="#i-paw"/></svg><span>$MAX</span><svg class="ic"><use href="#i-paw"/></svg><span>POPE LEO XIV DOG</span><svg class="ic"><use href="#i-paw"/></svg><span>CHOW CHOW PUPPY</span><svg class="ic"><use href="#i-paw"/></svg><span>PONTIFEX MAXIMUS</span><svg class="ic"><use href="#i-paw"/></svg><span>ETHEREUM</span><svg class="ic"><use href="#i-paw"/></svg><span>CA: <span class="marquee-ca">0x11F7C80d7Bd9BBded0271BAad7DE1E185731D97C</span></span><svg class="ic"><use href="#i-paw"/></svg>
+      <span>HOLY DOG</span><svg class="ic"><use href="#i-paw"/></svg><span>$MAX</span><svg class="ic"><use href="#i-paw"/></svg><span>POPE LEO XIV DOG</span><svg class="ic"><use href="#i-paw"/></svg><span>CHOW CHOW PUPPY</span><svg class="ic"><use href="#i-paw"/></svg><span>PONTIFEX MAXIMUS</span><svg class="ic"><use href="#i-paw"/></svg>
+      <span>HOLY DOG</span><svg class="ic"><use href="#i-paw"/></svg><span>$MAX</span><svg class="ic"><use href="#i-paw"/></svg><span>POPE LEO XIV DOG</span><svg class="ic"><use href="#i-paw"/></svg><span>CHOW CHOW PUPPY</span><svg class="ic"><use href="#i-paw"/></svg><span>PONTIFEX MAXIMUS</span><svg class="ic"><use href="#i-paw"/></svg>
     </div>
   </div>
 
   <section class="story section" id="story">
     <div class="wrap story-grid">
-      <div class="story-head reveal">
-        <p class="sec-label"><span>01</span>Holy Dog</p>
-        <h2>The headline that gave Max his meme.</h2>
+      <div class="story-media reveal">
+        <figure class="story-photo" data-parallax="0.08">
+          <img src="assets/img/photo-brick.webp" width="1600" height="900" alt="Max standing on a stone step in front of Vatican brick walls" loading="lazy">
+        </figure>
+        <figure class="story-inset">
+          <img src="assets/img/max-face.webp" width="560" height="560" alt="Close portrait of Max the Chow Chow puppy" loading="lazy">
+        </figure>
+        <img class="story-cut" src="assets/img/max-walk-trim.webp" width="453" height="277" alt="" loading="lazy" aria-hidden="true">
       </div>
-      <figure class="news-card reveal">
-        <div class="news-top"><span class="news-live"><svg class="ic"><use href="#i-news"/></svg>Headline</span><span class="news-chip">Holy dog</span></div>
-        <blockquote>
-          <p class="news-title"><span>Holy dog:</span> Pope Leo XIV was gifted a chow chow puppy</p>
-          <p class="news-sub">The pup, named Max, makes Pope Leo the first pope in modern history to have a dog.</p>
-        </blockquote>
-        <figcaption><img src="assets/img/max-walk.webp" width="900" height="621" alt="" loading="lazy"><span><svg class="ic"><use href="#i-paw"/></svg>The headline carried on the Pope Leo XIV Dog token artwork.</span></figcaption>
-      </figure>
-      <div class="story-copy reveal">
-        <p>Max arrived at the Vatican as an anonymous gift intended for Pope Leo XIV. The six-month-old Chow Chow was entrusted to the care of the entire papal household.</p>
-        <p>Vatican News published the first official photos of Max on the Vatican grounds: standing by the brick walls, out on the grass, and trotting across the garden lawn.</p>
-        <ul class="story-list">
-          <li><svg class="ic"><use href="#i-check"/></svg>A fluffy, cream Chow Chow puppy</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>A gift intended for Pope Leo XIV</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Cared for by the whole papal household</li>
-        </ul>
+      <div class="story-body">
+        <div class="story-head reveal">
+          <p class="sec-label"><span>01</span>Holy Dog</p>
+          <h2>The headline that gave Max his meme.</h2>
+        </div>
+        <figure class="news-card reveal">
+          <div class="news-top"><span class="news-live"><svg class="ic"><use href="#i-news"/></svg>Headline</span><span class="news-chip">Holy dog</span></div>
+          <blockquote>
+            <p class="news-title"><span>Holy dog:</span> Pope Leo XIV was gifted a chow chow puppy</p>
+            <p class="news-sub">The pup, named Max, makes Pope Leo the first pope in modern history to have a dog.</p>
+          </blockquote>
+          <figcaption><svg class="ic"><use href="#i-paw"/></svg>The headline carried on the Pope Leo XIV Dog token artwork.</figcaption>
+        </figure>
+        <div class="story-copy reveal">
+          <p>Max arrived at the Vatican as an anonymous gift intended for Pope Leo XIV. The six-month-old Chow Chow was entrusted to the care of the entire papal household.</p>
+          <p>Vatican News published the first official photos of Max on the Vatican grounds: standing by the brick walls, out on the grass, and trotting across the garden lawn.</p>
+          <ul class="story-list">
+            <li><svg class="ic"><use href="#i-check"/></svg>A fluffy, cream Chow Chow puppy</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>A gift intended for Pope Leo XIV</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Cared for by the whole papal household</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -158,9 +212,9 @@
         <h2>Why this puppy is called <em>Max</em>.</h2>
       </div>
       <div class="meet-grid">
-        <article class="fact fact-photo reveal">
-          <img src="assets/img/photo-grass.webp" width="1600" height="900" alt="Max, the cream Chow Chow puppy, walking on the grass with his tongue out" loading="lazy">
-          <div class="fact-photo-cap"><svg class="ic"><use href="#i-camera"/></svg>Max on the Vatican lawn</div>
+        <article class="fact fact-photo fact-tall reveal">
+          <img src="assets/img/max-portrait.webp" width="580" height="860" alt="Max, the cream Chow Chow puppy, standing by the Vatican brick walls" loading="lazy">
+          <div class="fact-photo-cap"><svg class="ic"><use href="#i-camera"/></svg>Max by the brick walls</div>
         </article>
         <article class="fact reveal">
           <span class="fact-ico"><svg class="ic"><use href="#i-gift"/></svg></span>
@@ -171,6 +225,10 @@
           <span class="fact-ico"><svg class="ic"><use href="#i-home"/></svg></span>
           <h3>The papal household</h3>
           <p>His care was entrusted to the entire papal household, sharing both the joy and the responsibility of a pet.</p>
+        </article>
+        <article class="fact fact-photo reveal">
+          <img src="assets/img/max-grass-close.webp" width="1000" height="1000" alt="Max, the cream Chow Chow puppy, walking on the grass with his tongue out" loading="lazy">
+          <div class="fact-photo-cap"><svg class="ic"><use href="#i-camera"/></svg>Max on the Vatican lawn</div>
         </article>
         <article class="fact fact-dark reveal">
           <span class="fact-ico"><svg class="ic"><use href="#i-paw"/></svg></span>
@@ -186,6 +244,10 @@
           <span class="fact-ico"><svg class="ic"><use href="#i-calendar"/></svg></span>
           <h3>Born on June 19</h3>
           <p>Max was born on June 19, the anniversary of the Holy Father's priestly ordination.</p>
+        </article>
+        <article class="fact fact-photo fact-wide reveal">
+          <img src="assets/img/photo-garden.webp" width="1600" height="900" alt="Max trotting across a garden lawn in the Vatican" loading="lazy">
+          <div class="fact-photo-cap"><svg class="ic"><use href="#i-camera"/></svg>Garden patrol</div>
         </article>
       </div>
     </div>
@@ -206,56 +268,82 @@
           <figcaption><span>01</span>By the brick walls</figcaption>
         </figure>
         <figure class="shot shot-2 reveal">
-          <div class="shot-img"><img src="assets/img/photo-grass.webp" width="1600" height="900" alt="Close view of Max walking on green grass" loading="lazy"></div>
-          <figcaption><span>02</span>Tongue out on the grass</figcaption>
+          <div class="shot-img"><img src="assets/img/max-face.webp" width="560" height="560" alt="Close portrait of Max the Chow Chow puppy" loading="lazy"></div>
+          <figcaption><span>02</span>The lion-like face</figcaption>
         </figure>
         <figure class="shot shot-3 reveal">
-          <div class="shot-img"><img src="assets/img/photo-garden.webp" width="1600" height="900" alt="Max trotting across a garden lawn in the Vatican" loading="lazy"></div>
-          <figcaption><span>03</span>Garden patrol</figcaption>
+          <div class="shot-img"><img src="assets/img/photo-grass.webp" width="1600" height="900" alt="Close view of Max walking on green grass" loading="lazy"></div>
+          <figcaption><span>03</span>Tongue out on the grass</figcaption>
         </figure>
         <figure class="shot shot-4 reveal">
+          <div class="shot-img"><img src="assets/img/photo-garden.webp" width="1600" height="900" alt="Max trotting across a garden lawn in the Vatican" loading="lazy"></div>
+          <figcaption><span>04</span>Garden patrol</figcaption>
+        </figure>
+        <figure class="shot shot-5 reveal">
+          <div class="shot-img"><img src="assets/img/max-garden-pup.webp" width="740" height="520" alt="Max trotting to the right across the garden lawn" loading="lazy"></div>
+          <figcaption><span>05</span>Little lion on the move</figcaption>
+        </figure>
+        <figure class="shot shot-6 reveal">
+          <div class="shot-img shot-cut"><img src="assets/img/max-grass-cut.webp" width="936" height="1080" alt="Cutout of Max walking on the grass" loading="lazy"></div>
+          <figcaption><span>06</span>Fluffy and cream</figcaption>
+        </figure>
+        <figure class="shot shot-7 reveal">
+          <div class="shot-img"><img src="assets/img/max-portrait.webp" width="580" height="860" alt="Max standing by the Vatican brick walls" loading="lazy"></div>
+          <figcaption><span>07</span>Portrait by the wall</figcaption>
+        </figure>
+        <figure class="shot shot-8 reveal">
           <div class="shot-img shot-cut"><img src="assets/img/max-walk.webp" width="900" height="621" alt="Cutout of Max trotting to the right" loading="lazy"></div>
-          <figcaption><span>04</span>Little lion on the move</figcaption>
+          <figcaption><span>08</span>On patrol</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
   <section class="howto section" id="howto">
-    <div class="wrap">
-      <div class="howto-head reveal">
-        <p class="sec-label"><span>04</span>How to Buy</p>
-        <h2>Follow the paw prints.</h2>
-        <p>Four steps to get $MAX on Ethereum.</p>
+    <div class="wrap howto-grid">
+      <div class="howto-side">
+        <div class="howto-head reveal">
+          <p class="sec-label"><span>04</span>How to Buy</p>
+          <h2>Follow the paw prints.</h2>
+          <p>Four steps to get $MAX on Ethereum.</p>
+        </div>
+        <figure class="howto-photo reveal">
+          <img src="assets/img/max-grass-close.webp" width="1000" height="1000" alt="Max the Chow Chow puppy on the grass" loading="lazy">
+          <figcaption><svg class="ic"><use href="#i-paw"/></svg>Max is ready. Are you?</figcaption>
+        </figure>
       </div>
       <ol class="steps">
         <li class="step reveal">
-          <span class="step-paw"><svg class="ic"><use href="#i-paw"/></svg></span>
           <span class="step-n">01</span>
           <span class="step-ico"><svg class="ic"><use href="#i-wallet"/></svg></span>
-          <h3>Get a wallet</h3>
-          <p>Install an Ethereum wallet such as MetaMask or Rabby and create or import your wallet.</p>
+          <div class="step-txt">
+            <h3>Get a wallet</h3>
+            <p>Install an Ethereum wallet such as MetaMask or Rabby and create or import your wallet.</p>
+          </div>
         </li>
         <li class="step reveal">
-          <span class="step-paw"><svg class="ic"><use href="#i-paw"/></svg></span>
           <span class="step-n">02</span>
           <span class="step-ico"><svg class="ic"><use href="#i-eth"/></svg></span>
-          <h3>Get ETH</h3>
-          <p>Buy ETH on an exchange and send it to your wallet on Ethereum mainnet for the swap and gas.</p>
+          <div class="step-txt">
+            <h3>Get ETH</h3>
+            <p>Buy ETH on an exchange and send it to your wallet on Ethereum mainnet for the swap and gas.</p>
+          </div>
         </li>
         <li class="step reveal">
-          <span class="step-paw"><svg class="ic"><use href="#i-paw"/></svg></span>
           <span class="step-n">03</span>
           <span class="step-ico"><svg class="ic"><use href="#i-swap"/></svg></span>
-          <h3>Open Uniswap</h3>
-          <p>Go to <a href="https://app.uniswap.org/swap?chain=ethereum&amp;outputCurrency=0x11F7C80d7Bd9BBded0271BAad7DE1E185731D97C" target="_blank" rel="noopener">Uniswap</a> on Ethereum and check that the contract address is <code class="step-ca">0x11F7C80d7Bd9BBded0271BAad7DE1E185731D97C</code>.</p>
+          <div class="step-txt">
+            <h3>Open Uniswap</h3>
+            <p>Go to <a href="https://app.uniswap.org/swap?chain=ethereum&amp;outputCurrency=0x11F7C80d7Bd9BBded0271BAad7DE1E185731D97C" target="_blank" rel="noopener">Uniswap</a> on Ethereum and check that the contract address is <code class="step-ca">0x11F7C80d7Bd9BBded0271BAad7DE1E185731D97C</code>.</p>
+          </div>
         </li>
         <li class="step step-last reveal">
-          <span class="step-paw"><svg class="ic"><use href="#i-paw"/></svg></span>
           <span class="step-n">04</span>
           <span class="step-ico"><svg class="ic"><use href="#i-bone"/></svg></span>
-          <h3>Swap for $MAX</h3>
-          <p>Swap ETH for $MAX, confirm the transaction, and welcome the holy dog to your wallet.</p>
+          <div class="step-txt">
+            <h3>Swap for $MAX</h3>
+            <p>Swap ETH for $MAX, confirm the transaction, and welcome the holy dog to your wallet.</p>
+          </div>
         </li>
       </ol>
     </div>
@@ -281,7 +369,9 @@
       </div>
       <div class="token-art reveal">
         <div class="token-disc" aria-hidden="true"></div>
-        <img src="assets/img/max-brick.webp" width="891" height="837" alt="Max the Chow Chow puppy" loading="lazy">
+        <div class="token-ring" aria-hidden="true"></div>
+        <img class="token-photo" src="assets/img/max-face.webp" width="560" height="560" alt="Close portrait of Max the Chow Chow puppy" loading="lazy">
+        <img class="token-dog" src="assets/img/max-brick.webp" width="891" height="837" alt="Max the Chow Chow puppy" loading="lazy">
         <span class="token-badge"><svg class="ic"><use href="#i-shield"/></svg>Always verify the CA</span>
       </div>
     </div>

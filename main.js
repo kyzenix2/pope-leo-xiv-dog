@@ -14,13 +14,33 @@
     menuBtn.setAttribute("aria-expanded", "false");
   }));
 
-  // scroll progress
+  // scroll progress + header state + scroll parallax
   const bar = document.getElementById("progressBar");
+  const top = document.querySelector(".top");
+  const heroArt = document.getElementById("heroArt");
+  const parallaxEls = [...document.querySelectorAll("[data-parallax]")];
+  let ticking = false;
   const onScroll = () => {
     const h = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")";
+    top.classList.toggle("scrolled", window.scrollY > 20);
+    if (!reduce) {
+      const y = window.scrollY;
+      if (heroArt && y < window.innerHeight * 1.4) {
+        heroArt.style.translate = "0 " + (y * 0.08) + "px";
+        heroArt.style.opacity = String(Math.max(0.25, 1 - y / (window.innerHeight * 1.3)));
+      }
+      parallaxEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const mid = r.top + r.height / 2 - window.innerHeight / 2;
+        const k = parseFloat(el.dataset.parallax) || 0.08;
+        const img = el.querySelector("img");
+        if (img) img.style.transform = "translateY(" + (-mid * k).toFixed(1) + "px)";
+      });
+    }
+    ticking = false;
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
   // reveals
@@ -29,7 +49,12 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    reveals.forEach((el, i) => { if (el.closest(".hero")) el.style.setProperty("--d", (i * 0.08) + "s"); io.observe(el); });
+    reveals.forEach((el) => {
+      const sibs = [...el.parentElement.children].filter(c => c.classList.contains("reveal"));
+      const idx = sibs.indexOf(el);
+      if (idx > 0) el.style.setProperty("--d", Math.min(idx * 0.09, 0.45) + "s");
+      io.observe(el);
+    });
   } else {
     reveals.forEach(el => el.classList.add("in"));
   }
@@ -120,22 +145,32 @@
   document.getElementById("treatBtn").addEventListener("click", burst);
   dog.addEventListener("click", burst);
 
-  // pointer parallax on hero art
+  // pointer depth parallax on hero art
   const art = document.getElementById("heroArt");
   if (!reduce && window.matchMedia("(pointer:fine)").matches) {
+    const layers = [...art.querySelectorAll("[data-depth]")];
     art.addEventListener("pointermove", (e) => {
       const r = art.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      dog.style.transform = "translate(" + (x * 14) + "px," + (y * 10) + "px)";
-      art.querySelectorAll(".tag").forEach((t, i) => {
-        const k = (i + 1) * 8;
-        t.style.translate = (-x * k) + "px " + (-y * k) + "px";
+      layers.forEach(el => {
+        const k = parseFloat(el.dataset.depth) * 16;
+        el.style.translate = (x * k).toFixed(1) + "px " + (y * k).toFixed(1) + "px";
       });
     });
-    art.addEventListener("pointerleave", () => {
-      dog.style.transform = "";
-      art.querySelectorAll(".tag").forEach(t => { t.style.translate = ""; });
+    art.addEventListener("pointerleave", () => { layers.forEach(el => { el.style.translate = ""; }); });
+  }
+
+  // tilt on cards
+  if (!reduce && window.matchMedia("(pointer:fine)").matches) {
+    document.querySelectorAll(".shot, .news-card, .token-card").forEach(card => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(900px) rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg)";
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
     });
   }
 })();
